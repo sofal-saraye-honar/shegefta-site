@@ -3908,3 +3908,19 @@ align-items: center;
 #daily-quote {
     margin-top: 30px;
 }
+
+/* فقط چیدمان جدیدترین مطالب */
+
+.latest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.latest-list .post {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
