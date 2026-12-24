@@ -3891,3 +3891,77 @@ align-items: center;
 .card[href="astronomy-guide.html"]:hover {
     transform: translateY(-6px);
 }
+
+/* مرتب‌سازی کارت‌های اصلی شگفتا */
+
+.cards {
+    display: grid !important;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.cards .card {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.cards .card p {
+    line-height: 1.9;
+    min-height: 55px;
+}
+
+.astro-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #d9c8ff, #a5d6a7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 55px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+
+.astro-icon span {
+    font-size: 28px;
+}
+
+@media(max-width: 480px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 10px;
+    }
+
+    .cards .card {
+        padding: 14px 8px;
+    }
+
+    .cards .card img,
+    .astro-icon {
+        width: 110px;
+        height: 110px;
+    }
+
+    .cards .card h2 {
+        font-size: 16px;
+    }
+
+    .cards .card p {
+        font-size: 13px;
+    }
+}
