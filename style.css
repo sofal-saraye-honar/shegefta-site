@@ -3925,20 +3925,18 @@ align-items: center;
     margin: 0;
 }
 
-/* سخن امروز؛ نوار باریک انتهای صفحه */
+/* سخن امروز؛ عنوان بالا و متن زیر آن */
 
 .quote-box {
     display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
     width: 94%;
     max-width: 1000px;
     margin: 25px auto 15px !important;
     padding: 10px 15px !important;
-    border-radius: 12px;
     box-sizing: border-box;
 }
 
@@ -3955,11 +3953,5 @@ align-items: center;
     font-size: 13px !important;
     margin: 0 !important;
     line-height: 1.8;
-}
-
-@media (max-width: 600px) {
-    .quote-box {
-        gap: 5px;
-        padding: 8px !important;
-    }
+    text-align: center;
 }
