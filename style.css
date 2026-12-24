@@ -3965,3 +3965,22 @@ align-items: center;
         font-size: 13px;
     }
 }
+/* بازگرداندن چیدمان قبلی کارت‌های شگفتا */
+
+.cards{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:flex-start;
+    gap:25px;
+}
+
+.card{
+    width:220px;
+    text-align:center;
+    background:#fff;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 5px 15px #ddd;
+}
