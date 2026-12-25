@@ -3955,3 +3955,16 @@ align-items: center;
     line-height: 1.8;
     text-align: center;
 }
+/* تنظیم اندازه شخصیت نقشین */
+
+#naghsheen .avatar-gif {
+    width: 90px !important;
+    height: 90px !important;
+    max-width: 90px !important;
+    object-fit: contain;
+    display: block;
+}
+
+#naghsheen {
+    gap: 8px;
+}
