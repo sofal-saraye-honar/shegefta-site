@@ -103,25 +103,134 @@ body{
     border-top:5px solid #558b2f;
 }
 
-/* شخصیت */
+/* آدمک کارتونی */
 
 .player{
     position:absolute;
     bottom:30px;
     left:65px;
-    font-size:45px;
+    width:50px;
+    height:65px;
     z-index:5;
-    width:55px;
+    transform-origin:center bottom;
 }
 
+/* سر */
+
+.hero-head{
+    position:absolute;
+    top:0;
+    left:10px;
+    width:30px;
+    height:30px;
+    background:#ffcc80;
+    border-radius:50%;
+    border:2px solid #795548;
+}
+
+/* چشم ها */
+
+.hero-head::before{
+    content:"";
+    position:absolute;
+    top:10px;
+    left:7px;
+    width:4px;
+    height:4px;
+    background:#333;
+    border-radius:50%;
+    box-shadow:11px 0 #333;
+}
+
+/* لبخند */
+
+.hero-head::after{
+    content:"";
+    position:absolute;
+    width:9px;
+    height:4px;
+    border-bottom:2px solid #795548;
+    border-radius:50%;
+    bottom:5px;
+    left:8px;
+}
+
+/* بدن */
+
+.hero-body{
+    position:absolute;
+    top:28px;
+    left:12px;
+    width:26px;
+    height:23px;
+    background:#66bb6a;
+    border-radius:8px;
+}
+
+/* دست ها */
+
+.hero-arm{
+    position:absolute;
+    top:31px;
+    width:8px;
+    height:20px;
+    background:#ffcc80;
+    border-radius:8px;
+}
+
+.left-arm{
+    left:5px;
+    transform:rotate(20deg);
+}
+
+.right-arm{
+    right:5px;
+    transform:rotate(-20deg);
+}
+
+/* پاها */
+
+.hero-leg{
+    position:absolute;
+    top:48px;
+    width:9px;
+    height:17px;
+    background:#795548;
+    border-radius:6px;
+}
+
+.left-leg{
+    left:14px;
+}
+
+.right-leg{
+    right:14px;
+}
+
+/* پرش */
+
 .player.jump{
-    animation:jump .65s ease-out;
+    animation:jump .65s ease-in-out;
 }
 
 @keyframes jump{
-    0%{transform:translateY(0);}
-    40%{transform:translateY(-125px);}
-    100%{transform:translateY(0);}
+
+    0%{
+        transform:translateY(0);
+    }
+
+    40%{
+        transform:translateY(-125px);
+    }
+
+    70%{
+        transform:translateY(-125px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
 }
 
 /* موانع */
@@ -135,8 +244,15 @@ body{
 }
 
 @keyframes move{
-    from{left:100%;}
-    to{left:-60px;}
+
+    from{
+        left:100%;
+    }
+
+    to{
+        left:-60px;
+    }
+
 }
 
 /* ابرها */
@@ -148,7 +264,7 @@ body{
     opacity:.8;
 }
 
-/* پیام پایان */
+/* پایان بازی */
 
 .gameover{
     display:none;
@@ -232,6 +348,8 @@ body{
 
     </div>
 
+    <!-- امتیاز -->
+
     <div class="score">
         امتیاز: <span id="score">0</span>
     </div>
@@ -243,15 +361,36 @@ body{
         <div class="cloud" style="left:20%">☁️</div>
         <div class="cloud" style="left:70%">☁️</div>
 
-        <div class="player" id="player">🏃</div>
+        <!-- آدمک جدید -->
+
+        <div class="player" id="player">
+
+            <div class="hero-head"></div>
+
+            <div class="hero-body"></div>
+
+            <div class="hero-arm left-arm"></div>
+
+            <div class="hero-arm right-arm"></div>
+
+            <div class="hero-leg left-leg"></div>
+
+            <div class="hero-leg right-leg"></div>
+
+        </div>
 
         <div class="ground"></div>
+
+        <!-- پایان بازی -->
 
         <div class="gameover" id="gameover">
 
             <h2>اوه! برخورد کردی! 😄</h2>
 
-            <p>امتیازت: <span id="finalScore">0</span></p>
+            <p>
+                امتیازت:
+                <span id="finalScore">0</span>
+            </p>
 
             <button onclick="restartGame()">
                 🔄 دوباره بازی کن
@@ -261,7 +400,7 @@ body{
 
     </div>
 
-    <!-- کنترل بازی -->
+    <!-- کنترل ها -->
 
     <div class="controls">
 
@@ -288,15 +427,25 @@ body{
 
 <script>
 
-const player = document.getElementById("player");
-const area = document.getElementById("playArea");
-const scoreText = document.getElementById("score");
-const gameover = document.getElementById("gameover");
+const player =
+document.getElementById("player");
+
+const area =
+document.getElementById("playArea");
+
+const scoreText =
+document.getElementById("score");
+
+const gameover =
+document.getElementById("gameover");
 
 let score = 0;
+
 let playing = true;
+
 let spawnTimer;
-let checkTimer;
+
+let jumpTimer;
 
 /* پرش */
 
@@ -308,13 +457,17 @@ function jump(){
 
     player.classList.add("jump");
 
-    setTimeout(()=>{
+    clearTimeout(jumpTimer);
+
+    jumpTimer = setTimeout(()=>{
+
         player.classList.remove("jump");
+
     },650);
 
 }
 
-/* ساخت مانع یا قارچ */
+/* ساخت قارچ و سنگ */
 
 function createItem(){
 
@@ -324,26 +477,38 @@ function createItem(){
 
     const isMushroom = Math.random() > 0.55;
 
-    item.className = isMushroom ? "mushroom" : "obstacle";
+    item.className =
+    isMushroom ? "mushroom" : "obstacle";
 
-    item.textContent = isMushroom ? "🍄" : "🪨";
+    item.textContent =
+    isMushroom ? "🍄" : "🪨";
 
     area.appendChild(item);
 
     const collision = setInterval(()=>{
 
         if(!playing){
+
             clearInterval(collision);
+
             return;
+
         }
 
-        const p = player.getBoundingClientRect();
-        const i = item.getBoundingClientRect();
+        const p =
+        player.getBoundingClientRect();
+
+        const i =
+        item.getBoundingClientRect();
 
         const hit =
+
             p.left < i.right - 8 &&
+
             p.right > i.left + 8 &&
+
             p.top < i.bottom - 5 &&
+
             p.bottom > i.top + 5;
 
         if(hit){
@@ -351,14 +516,17 @@ function createItem(){
             if(isMushroom){
 
                 score++;
+
                 scoreText.textContent = score;
 
                 item.remove();
+
                 clearInterval(collision);
 
             }else{
 
                 endGame();
+
                 clearInterval(collision);
 
             }
@@ -370,6 +538,7 @@ function createItem(){
     item.addEventListener("animationend",()=>{
 
         clearInterval(collision);
+
         item.remove();
 
     });
@@ -384,9 +553,10 @@ function endGame(){
 
     clearInterval(spawnTimer);
 
-    gameover.style.display = "flex";
+    document.getElementById("finalScore")
+    .textContent = score;
 
-    document.getElementById("finalScore").textContent = score;
+    gameover.style.display = "flex";
 
 }
 
@@ -396,8 +566,11 @@ function restartGame(){
 
     clearInterval(spawnTimer);
 
-    document.querySelectorAll(".obstacle,.mushroom")
-    .forEach(item=>item.remove());
+    clearTimeout(jumpTimer);
+
+    document.querySelectorAll(
+        ".obstacle,.mushroom"
+    ).forEach(item=>item.remove());
 
     score = 0;
 
@@ -425,9 +598,13 @@ function startGame(){
 
 document.addEventListener("keydown",e=>{
 
-    if(e.code === "Space" || e.code === "ArrowUp"){
+    if(
+        e.code === "Space" ||
+        e.code === "ArrowUp"
+    ){
 
         e.preventDefault();
+
         jump();
 
     }
@@ -439,17 +616,23 @@ document.addEventListener("keydown",e=>{
 area.addEventListener("touchstart",e=>{
 
     e.preventDefault();
+
     jump();
 
 },{passive:false});
 
-area.addEventListener("click",jump);
+area.addEventListener("click",()=>{
+
+    jump();
+
+});
 
 /* وضعیت اینترنت */
 
 function updateConnection(){
 
-    const message = document.getElementById("connection");
+    const message =
+    document.getElementById("connection");
 
     if(navigator.onLine){
 
@@ -466,6 +649,7 @@ function updateConnection(){
 }
 
 window.addEventListener("online",updateConnection);
+
 window.addEventListener("offline",updateConnection);
 
 updateConnection();
