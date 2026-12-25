@@ -3968,3 +3968,30 @@ align-items: center;
 #naghsheen {
     gap: 8px;
 }
+
+/* ===== کارت آرشیو مطالب ===== */
+
+.archive-card {
+    text-decoration: none;
+    text-align: center;
+}
+
+.archive-icon {
+    font-size: 55px;
+    margin: 12px auto;
+    padding: 15px;
+    color: #9870b8;
+    transition: transform .3s ease;
+}
+
+.archive-card:hover .archive-icon {
+    transform: scale(1.12);
+}
+
+.archive-card h2 {
+    color: #8056a3;
+}
+
+.archive-card p {
+    line-height: 2;
+}
