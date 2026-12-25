@@ -233,20 +233,6 @@ window.onscroll = function(){
 
     }
 
-};
-
-
-function topFunction(){
-
-    window.scrollTo({
-
-        top:0,
-        behavior:"smooth"
-
-    });
-
-}
-
 function topFunction(){
 
     window.scrollTo({
