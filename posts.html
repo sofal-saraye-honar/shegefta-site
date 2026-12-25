@@ -1,77 +1,172 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آرشیو مطالب شگفتا</title>
+
+<title>آرشیو مطالب | شگفتا</title>
+
+<meta name="description" content="آرشیو مطالب شگفتا؛ مجموعه‌ای از دعاها، جملات زیبا و دانستنی‌های جالب.">
+
 <link rel="stylesheet" href="style.css">
+
 <style>
 .posts-page {
-    max-width: 900px;
+    max-width: 950px;
     margin: 35px auto;
     padding: 20px;
 }
-.posts-title {
+
+.posts-header {
     text-align: center;
-    margin-bottom: 25px;
+    padding: 30px 15px;
+    margin-bottom: 30px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(151,115,190,.22), rgba(235,205,245,.13));
+    border: 1px solid rgba(190,155,220,.4);
+    box-shadow: 0 5px 25px rgba(80,40,100,.10);
 }
-.post-card {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(180,150,220,0.35);
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 16px;
+
+.posts-header h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
 }
-.post-card h2 {
-    font-size: 19px;
-    margin: 8px 0;
-}
-.post-date {
-    color: #b99adf;
-    font-size: 13px;
-}
-.post-category {
-    color: #d6b8f5;
-    font-size: 13px;
-}
-.post-summary {
+
+.posts-header p {
     line-height: 2;
 }
-.post-content {
+
+.post-card {
+    position: relative;
+    background: rgba(255,255,255,.88);
+    color: #40334b;
+    border: 1px solid #e3d3ee;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(70,40,90,.09);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(70,40,90,.15);
+}
+
+.post-category {
+    display: inline-block;
+    background: #eee2f7;
+    color: #8056a3;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.post-card h2 {
+    color: #70458e;
+    font-size: 20px;
+    margin: 14px 0 8px;
+}
+
+.post-date {
+    color: #9477a8;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.post-summary {
     line-height: 2.2;
-    white-space: pre-line;
-    margin-top: 12px;
 }
+
 .post-card details {
-    margin-top: 12px;
+    margin-top: 15px;
+    border-top: 1px solid #eadff0;
+    padding-top: 13px;
 }
+
 .post-card summary {
     cursor: pointer;
-    color: #c9a5ef;
+    color: #8657a8;
+    font-weight: bold;
+    padding: 5px;
+}
+
+.post-content {
+    line-height: 2.3;
+    white-space: pre-line;
+    margin-top: 12px;
+    color: #51445a;
+}
+
+.archive-home {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(135deg,#9870b8,#76519a);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    margin: 25px auto;
+    box-shadow: 0 4px 12px rgba(90,55,120,.2);
+}
+
+.archive-home:hover {
+    opacity: .85;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #8056a3;
+}
+
+@media(max-width:600px) {
+    .posts-page {
+        padding: 13px;
+    }
+
+    .posts-header h1 {
+        font-size: 22px;
+    }
+
+    .post-card {
+        padding: 17px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div id="stars-container"></div>
 
 <main class="posts-page">
-    <h1 class="posts-title">📚 آرشیو مطالب شگفتا</h1>
-    <p class="posts-title">مطالب تازه و قدیمی؛ همیشه در دسترس شما 🌱</p>
+
+    <header class="posts-header">
+        <h1>📚 آرشیو مطالب شگفتا</h1>
+        <p>
+            🌱 مطالب تازه و قدیمی؛
+            دنیایی از آرامش، آگاهی و یادگیری
+        </p>
+    </header>
 
     <div id="posts-list"></div>
 
-    <p style="text-align:center;margin-top:30px">
-        <a href="index.html">🏠 بازگشت به صفحه اصلی</a>
-    </p>
+    <div style="text-align:center">
+        <a href="index.html" class="archive-home">
+            🏠 بازگشت به صفحه اصلی شگفتا
+        </a>
+    </div>
+
 </main>
 
 <script src="script.js"></script>
 
 <script>
-// برای افزودن مطلب جدید، یک مورد تازه به ابتدای این فهرست اضافه کن.
-    const posts = [
+
+const posts = [
+
     {
         title: "عنوان مطلب جدید",
         date: "۵ دی ۱۴۰۵",
@@ -87,17 +182,9 @@
         sortDate: "2026-12-25",
         category: "دعا و زیارت",
         summary: "دعایی کوتاه برای شروع روزی آرام و پرامید.",
-        content: "متن کامل دعا"
-    }
-];
-    {
-        title: "دعای آرامش روزانه",
-        date: "۴ دی ۱۴۰۵",
-        sortDate: "2026-12-25",
-        category: "دعا و زیارت",
-        summary: "دعایی کوتاه برای شروع روزی آرام و پرامید.",
         content: "متن کامل دعای خود را اینجا قرار بده."
     },
+
     {
         title: "۱۰ دانستنی جالب",
         date: "۲ دی ۱۴۰۵",
@@ -106,6 +193,7 @@
         summary: "چیزهای تازه و جالب درباره دنیای اطراف ما.",
         content: "متن کامل دانستنی را اینجا قرار بده."
     }
+
 ];
 
 posts.sort((a, b) =>
@@ -115,6 +203,7 @@ posts.sort((a, b) =>
 const list = document.getElementById("posts-list");
 
 posts.forEach(post => {
+
     const card = document.createElement("article");
     card.className = "post-card";
 
@@ -134,18 +223,34 @@ posts.forEach(post => {
     summary.textContent = post.summary;
 
     const details = document.createElement("details");
+
     const more = document.createElement("summary");
-    more.textContent = "مطالعه کامل مطلب";
+    more.textContent = "مطالعه کامل مطلب ⬇";
 
     const content = document.createElement("p");
     content.className = "post-content";
     content.textContent = post.content;
 
     details.append(more, content);
-    card.append(category, title, date, summary, details);
+
+    card.append(
+        category,
+        title,
+        date,
+        summary,
+        details
+    );
+
     list.appendChild(card);
+
 });
+
+if (posts.length === 0) {
+    list.innerHTML =
+        '<p class="empty-message">هنوز مطلبی منتشر نشده است 🌱</p>';
+}
+
 </script>
+
 </body>
 </html>
-
