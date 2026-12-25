@@ -14,23 +14,17 @@ window.onload = function () {
 const searchInput = document.getElementById("searchInput");
 
 if (searchInput) {
-
     searchInput.addEventListener("keyup", function () {
-
         const value = this.value.toLowerCase();
 
         document.querySelectorAll(".card").forEach(function (card) {
-
             if (card.innerText.toLowerCase().includes(value)) {
                 card.style.display = "block";
             } else {
                 card.style.display = "none";
             }
-
         });
-
     });
-
 }
 
 // ------------------------------
@@ -40,9 +34,7 @@ if (searchInput) {
 const darkBtn = document.getElementById("darkModeBtn");
 
 if (darkBtn) {
-
     darkBtn.onclick = function () {
-
         document.body.classList.toggle("dark");
 
         if (document.body.classList.contains("dark")) {
@@ -50,9 +42,7 @@ if (darkBtn) {
         } else {
             darkBtn.innerHTML = "🌙 حالت شب";
         }
-
     };
-
 }
 
 // ------------------------------
@@ -63,25 +53,18 @@ const avatar = document.querySelector(".avatar-gif");
 const bubble = document.querySelector(".bubble");
 
 const messages = [
-
     "سلام 🌸 من نقشین هستم.",
-
     "به شگفتا خوش اومدی.",
-
     "اینجا هر روز چیزهای جدید یاد می‌گیری.",
-
     "برات آرزوی حال خوب دارم 🌿"
-
 ];
 
 let msg = 0;
 
 function speak() {
-
     if (!bubble) return;
 
     bubble.classList.add("show");
-
     bubble.innerHTML = messages[msg];
 
     msg++;
@@ -89,15 +72,11 @@ function speak() {
     if (msg >= messages.length) {
         msg = 0;
     }
-
 }
 
 if (avatar) {
-
     avatar.onclick = speak;
-
     setInterval(speak, 8000);
-
 }
 
 // ------------------------------
@@ -107,13 +86,9 @@ if (avatar) {
 const logo = document.getElementById("logo");
 
 if (logo) {
-
     setInterval(function () {
-
         logo.classList.toggle("glow");
-
     }, 1000);
-
 }
 
 // ------------------------------
@@ -123,27 +98,19 @@ if (logo) {
 const starsContainer = document.getElementById("stars-container");
 
 function createStar() {
-
     if (!starsContainer) return;
 
     const star = document.createElement("div");
-
     star.className = "star";
-
     star.innerHTML = "⭐";
-
     star.style.left = Math.random() * 100 + "vw";
-
     star.style.animationDuration = (3 + Math.random() * 4) + "s";
 
     starsContainer.appendChild(star);
 
     setTimeout(function () {
-
         star.remove();
-
     }, 7000);
-
 }
 
 setInterval(createStar, 700);
@@ -156,31 +123,20 @@ const falBtn = document.getElementById("falBtn");
 const falResult = document.getElementById("falResult");
 
 const fals = [
-
-"🌹 صبر داشته باش، گشایش نزدیک است.",
-
-"🍀 روزهای خوبی در راه است.",
-
-"✨ امیدت را از دست نده؛ خدا با توست.",
-
-"🌸 نیتت خیر است و نتیجه‌اش مبارک خواهد بود.",
-
-"🕊️ آرامش در انتظار توست."
-
+    "🌹 صبر داشته باش، گشایش نزدیک است.",
+    "🍀 روزهای خوبی در راه است.",
+    "✨ امیدت را از دست نده؛ خدا با توست.",
+    "🌸 نیتت خیر است و نتیجه‌اش مبارک خواهد بود.",
+    "🕊️ آرامش در انتظار توست."
 ];
 
 if (falBtn && falResult) {
-
     falBtn.onclick = function () {
-
         falBtn.classList.toggle("open");
 
         const random = Math.floor(Math.random() * fals.length);
-
         falResult.innerHTML = fals[random];
-
     };
-
 }
 
 // ------------------------------
@@ -190,30 +146,27 @@ if (falBtn && falResult) {
 const dateElement = document.getElementById("date");
 
 if (dateElement) {
-
     const today = new Date();
 
     const weekday = new Intl.DateTimeFormat("fa-IR", {
-    weekday: "long"
-}).format(today);
+        weekday: "long"
+    }).format(today);
 
-const day = new Intl.DateTimeFormat("fa-IR", {
-    day: "numeric"
-}).format(today);
+    const day = new Intl.DateTimeFormat("fa-IR", {
+        day: "numeric"
+    }).format(today);
 
-const month = new Intl.DateTimeFormat("fa-IR", {
-    month: "long"
-}).format(today);
+    const month = new Intl.DateTimeFormat("fa-IR", {
+        month: "long"
+    }).format(today);
 
-const year = new Intl.DateTimeFormat("fa-IR", {
-    year: "numeric"
-}).format(today);
+    const year = new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric"
+    }).format(today);
 
-
-dateElement.innerHTML =
-"📅 " + weekday + " " + day + " " + month + " " + year;
+    dateElement.innerHTML =
+        "📅 " + weekday + " " + day + " " + month + " " + year;
 }
-
 
 // ------------------------------
 // رفتن به بالای صفحه
@@ -221,29 +174,31 @@ dateElement.innerHTML =
 
 const topBtn = document.getElementById("topBtn");
 
-window.onscroll = function(){
+window.onscroll = function () {
+    if (!topBtn) return;
 
-    if(document.body.scrollTop > 300 || document.documentElement.scrollTop > 300){
-
+    if (
+        document.body.scrollTop > 300 ||
+        document.documentElement.scrollTop > 300
+    ) {
         topBtn.style.display = "block";
-
-    }else{
-
+    } else {
         topBtn.style.display = "none";
-
     }
+};
 
-function topFunction(){
-
+function topFunction() {
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        top: 0,
+        behavior: "smooth"
     });
-
 }
 
+// ------------------------------
+// بستن پنجره خوش‌آمدگویی
+// ------------------------------
 
-function closeWelcome(){
+function closeWelcome() {
     const popup = document.getElementById("welcomePopup");
 
     if (popup) {
@@ -251,15 +206,10 @@ function closeWelcome(){
     }
 }
 
-  // بستن پنجره خوش‌آمدگویی
 const startBtn = document.getElementById("startReadingBtn");
 
 if (startBtn) {
     startBtn.addEventListener("click", function () {
-        const popup = document.getElementById("welcomePopup");
-
-        if (popup) {
-            popup.style.display = "none";
-        }
+        closeWelcome();
     });
-}  
+}
