@@ -251,9 +251,15 @@ function closeWelcome(){
     }
 }
 
-setTimeout(function(){
-const box=document.getElementById("welcomePopup");
-if(box){
-box.style.display="flex";
-}
-},800);
+  // بستن پنجره خوش‌آمدگویی
+const startBtn = document.getElementById("startReadingBtn");
+
+if (startBtn) {
+    startBtn.addEventListener("click", function () {
+        const popup = document.getElementById("welcomePopup");
+
+        if (popup) {
+            popup.style.display = "none";
+        }
+    });
+}  
