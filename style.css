@@ -3995,3 +3995,29 @@ align-items: center;
 .archive-card p {
     line-height: 2;
 }
+/* وسط‌چین کردن سخن امروز در صفحه اصلی */
+
+.today-quote {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.today-quote a.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.today-quote img {
+    display: block;
+    margin: 0 auto 15px;
+}
