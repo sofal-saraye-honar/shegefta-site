@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>شگفتا | 404</title>
+<title>شگفتا | اینترنت قطع شد</title>
 
 <style>
 
@@ -15,253 +15,288 @@
 
 body{
     margin:0;
-    overflow:hidden;
     font-family:Tahoma,Arial,sans-serif;
-    background:#c9f0ff;
+    background:linear-gradient(#c9f0ff,#fff4df);
+    overflow-x:hidden;
+    color:#5d4037;
 }
 
 .game{
+    min-height:100vh;
     position:relative;
-    width:100vw;
-    height:100vh;
-    overflow:hidden;
-}
-
-/* نوشته */
-
-.info{
     text-align:center;
-    padding-top:30px;
-    position:relative;
-    z-index:10;
+    padding:20px 12px 30px;
 }
 
-.info h1{
-    font-size:70px;
-    margin:0;
-    color:#6d4c41;
+/* مادربزرگ */
+
+.grandma{
+    margin:10px auto 15px;
 }
 
-.info h2{
-    color:#6d4c41;
+.grandma img{
+    width:170px;
+    max-height:190px;
+    object-fit:contain;
+    border-radius:20px;
 }
 
-.info p{
-    color:#555;
+.grandma h2{
+    font-size:19px;
+    margin:8px;
+}
+
+.grandma p{
+    font-size:14px;
+    color:#777;
+}
+
+/* عنوان بازی */
+
+.game-title{
+    margin-top:25px;
+}
+
+.game-title h1{
+    font-size:30px;
+    color:#795548;
+}
+
+.game-title p{
+    font-size:14px;
 }
 
 /* امتیاز */
 
 .score{
-    position:absolute;
-    top:20px;
-    left:20px;
+    display:inline-block;
     background:white;
-    padding:10px 18px;
+    padding:10px 22px;
     border-radius:15px;
-    font-size:20px;
-    z-index:20;
+    font-weight:bold;
+    box-shadow:0 3px 10px #0001;
+    margin:12px;
+}
+
+/* محیط بازی */
+
+.play-area{
+    position:relative;
+    height:260px;
+    max-width:700px;
+    margin:15px auto;
+    overflow:hidden;
+    background:linear-gradient(#b3e5fc,#e1f5fe);
+    border-radius:20px;
+    border:3px solid white;
+    box-shadow:0 5px 15px #0001;
 }
 
 /* زمین */
 
 .ground{
     position:absolute;
-    bottom:140px;
-    left:0;
+    bottom:0;
+    height:35px;
     width:100%;
-    height:8px;
-    background:#6d4c41;
+    background:#81c784;
+    border-top:5px solid #558b2f;
 }
 
-/* آدمک */
+/* شخصیت */
 
 .player{
     position:absolute;
-    left:100px;
-    bottom:148px;
-    width:60px;
-    height:70px;
-    font-size:55px;
+    bottom:30px;
+    left:65px;
+    font-size:45px;
     z-index:5;
+    width:55px;
 }
 
-/* پرش */
-
 .player.jump{
-    animation:jump .7s ease-out;
+    animation:jump .65s ease-out;
 }
 
 @keyframes jump{
-
-    0%{
-        bottom:88px;
-    }
-
-    50%{
-        bottom:270px;
-    }
-
-    100%{
-        bottom:88px;
-    }
-
+    0%{transform:translateY(0);}
+    40%{transform:translateY(-125px);}
+    100%{transform:translateY(0);}
 }
 
-/* مانع */
+/* موانع */
 
-.obstacle{
+.obstacle,.mushroom{
     position:absolute;
-    right:140px;
-    bottom:148px;
-
-    width:60px;
-    height:70px;
-
-    font-size:55px;
-
-    animation:obstacleMove 2.5s linear;
+    bottom:30px;
+    font-size:35px;
+    z-index:4;
+    animation:move 3s linear forwards;
 }
 
-@keyframes obstacleMove{
-
-    from{
-        right:-80px;
-    }
-
-    to{
-        right:110%;
-    }
-
+@keyframes move{
+    from{left:100%;}
+    to{left:-60px;}
 }
 
-/* دکمه */
+/* ابرها */
 
-.home{
+.cloud{
     position:absolute;
-    bottom:20px;
-    left:50%;
-    transform:translateX(-50%);
-
-    background:#8d6e63;
-    color:white;
-
-    text-decoration:none;
-
-    padding:12px 25px;
-
-    border-radius:15px;
-
-    z-index:30;
+    top:25px;
+    font-size:35px;
+    opacity:.8;
 }
 
-/* پایان */
+/* پیام پایان */
 
 .gameover{
     display:none;
-
     position:absolute;
-
     inset:0;
-
-    background:rgba(255,255,255,.9);
-
+    background:#ffffffed;
+    z-index:20;
     align-items:center;
     justify-content:center;
-
     flex-direction:column;
-
-    z-index:100;
+    border-radius:17px;
 }
 
 .gameover h2{
-    color:#6d4c41;
-    font-size:40px;
+    color:#e57373;
 }
 
 .gameover button{
     border:0;
-
     background:#8d6e63;
     color:white;
+    padding:12px 25px;
+    border-radius:12px;
+    font-size:16px;
+}
 
-    padding:14px 25px;
+/* دکمه ها */
 
-    border-radius:15px;
+.controls button,.home{
+    display:inline-block;
+    border:0;
+    padding:12px 23px;
+    margin:7px;
+    border-radius:14px;
+    background:#8d6e63;
+    color:white;
+    font-size:15px;
+    text-decoration:none;
+    cursor:pointer;
+}
 
-    font-size:18px;
+.controls button:active{
+    transform:scale(.95);
+}
+
+.help{
+    font-size:13px;
+    color:#777;
+    margin-top:15px;
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="game">
 
-<div class="info">
+    <!-- مادربزرگ -->
 
-<h1>404</h1>
+    <div class="grandma">
 
-<h2>🌱 صفحه پیدا نشد!</h2>
+        <img src="images/madarbozorg.gif"
+             alt="مادربزرگ شگفتا">
 
-<p>ولی یه بازی کوچولو منتظرته 😍</p>
+        <h2>صبر کن عزیزم، الان وصل می‌شه! 😍</h2>
+
+        <p id="connection">
+            انگار اینترنت کمی خسته شده!
+        </p>
+
+    </div>
+
+    <!-- عنوان بازی -->
+
+    <div class="game-title">
+
+        <h1>🍄 قارچ‌خور شگفتا</h1>
+
+        <p>تا اینترنت برگرده، بیا بازی کنیم!</p>
+
+    </div>
+
+    <div class="score">
+        امتیاز: <span id="score">0</span>
+    </div>
+
+    <!-- محیط بازی -->
+
+    <div class="play-area" id="playArea">
+
+        <div class="cloud" style="left:20%">☁️</div>
+        <div class="cloud" style="left:70%">☁️</div>
+
+        <div class="player" id="player">🏃</div>
+
+        <div class="ground"></div>
+
+        <div class="gameover" id="gameover">
+
+            <h2>اوه! برخورد کردی! 😄</h2>
+
+            <p>امتیازت: <span id="finalScore">0</span></p>
+
+            <button onclick="restartGame()">
+                🔄 دوباره بازی کن
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- کنترل بازی -->
+
+    <div class="controls">
+
+        <button onclick="jump()">
+            ⬆️ پرش
+        </button>
+
+        <button onclick="restartGame()">
+            🔄 شروع مجدد
+        </button>
+
+    </div>
+
+    <p class="help">
+        برای پرش روی صفحه ضربه بزن یا کلید Space را فشار بده.
+        قارچ‌ها را جمع کن و از سنگ‌ها فرار کن!
+    </p>
+
+    <a href="index.html" class="home">
+        🏠 برگشت به شگفتا
+    </a>
 
 </div>
-
-<div class="score">
-
-امتیاز: <span id="score">0</span>
-
-</div>
-
-<div id="player" class="player">
-
-🍄
-
-</div>
-
-<div class="ground"></div>
-
-<a href="index.html" class="home">
-
-🏠 برگشت به شگفتا
-
-</a>
-
-<div id="gameover" class="gameover">
-
-<h2>💥 باختی!</h2>
-
-<p>قارچ به آدمک خورد 😄</p>
-
-<button onclick="location.reload()">
-
-🔄 دوباره بازی
-
-</button>
-
-</div>
-
-</div>
-
 
 <script>
 
-const player =
-document.getElementById("player");
-
-const scoreText =
-document.getElementById("score");
-
-const gameover =
-document.getElementById("gameover");
+const player = document.getElementById("player");
+const area = document.getElementById("playArea");
+const scoreText = document.getElementById("score");
+const gameover = document.getElementById("gameover");
 
 let score = 0;
-
 let playing = true;
-
+let spawnTimer;
+let checkTimer;
 
 /* پرش */
 
@@ -269,146 +304,175 @@ function jump(){
 
     if(!playing) return;
 
-    if(player.classList.contains("jump"))
-        return;
+    if(player.classList.contains("jump")) return;
 
     player.classList.add("jump");
 
-    setTimeout(function(){
-
+    setTimeout(()=>{
         player.classList.remove("jump");
-
-    },700);
+    },650);
 
 }
 
+/* ساخت مانع یا قارچ */
 
-/* ساخت قارچ */
-
-function makeObstacle(){
+function createItem(){
 
     if(!playing) return;
 
-    const mushroom =
-    document.createElement("div");
+    const item = document.createElement("div");
 
-    mushroom.className="obstacle";
+    const isMushroom = Math.random() > 0.55;
 
-    mushroom.innerHTML="🍄";
+    item.className = isMushroom ? "mushroom" : "obstacle";
 
-    document.querySelector(".game")
-    .appendChild(mushroom);
+    item.textContent = isMushroom ? "🍄" : "🪨";
 
+    area.appendChild(item);
 
-    const check =
-    setInterval(function(){
+    const collision = setInterval(()=>{
 
         if(!playing){
-
-            clearInterval(check);
+            clearInterval(collision);
             return;
-
         }
 
-        const p =
-        player.getBoundingClientRect();
+        const p = player.getBoundingClientRect();
+        const i = item.getBoundingClientRect();
 
-        const m =
-        mushroom.getBoundingClientRect();
+        const hit =
+            p.left < i.right - 8 &&
+            p.right > i.left + 8 &&
+            p.top < i.bottom - 5 &&
+            p.bottom > i.top + 5;
 
+        if(hit){
 
-        if(
-
-            p.left < m.right &&
-            p.right > m.left &&
-            p.top < m.bottom &&
-            p.bottom > m.top
-
-        ){
-
-            playing=false;
-
-            clearInterval(check);
-
-            gameover.style.display="flex";
-
-        }
-
-    },20);
-
-
-    mushroom.addEventListener(
-        "animationend",
-        function(){
-
-            if(playing){
+            if(isMushroom){
 
                 score++;
+                scoreText.textContent = score;
 
-                scoreText.textContent=score;
+                item.remove();
+                clearInterval(collision);
+
+            }else{
+
+                endGame();
+                clearInterval(collision);
 
             }
 
-            clearInterval(check);
-
-            mushroom.remove();
-
         }
-    );
+
+    },30);
+
+    item.addEventListener("animationend",()=>{
+
+        clearInterval(collision);
+        item.remove();
+
+    });
 
 }
 
+/* پایان بازی */
 
-/* تولید قارچ‌ها */
+function endGame(){
 
-setInterval(function(){
+    playing = false;
 
-    makeObstacle();
+    clearInterval(spawnTimer);
 
-},1800);
+    gameover.style.display = "flex";
 
+    document.getElementById("finalScore").textContent = score;
 
-/* اولین قارچ */
+}
 
-setTimeout(function(){
+/* شروع مجدد */
 
-    makeObstacle();
+function restartGame(){
 
-},500);
+    clearInterval(spawnTimer);
 
+    document.querySelectorAll(".obstacle,.mushroom")
+    .forEach(item=>item.remove());
+
+    score = 0;
+
+    scoreText.textContent = 0;
+
+    gameover.style.display = "none";
+
+    player.classList.remove("jump");
+
+    playing = true;
+
+    startGame();
+
+}
+
+/* اجرای بازی */
+
+function startGame(){
+
+    spawnTimer = setInterval(createItem,1500);
+
+}
 
 /* کیبورد */
 
-document.addEventListener(
-"keydown",
-function(e){
+document.addEventListener("keydown",e=>{
 
-    if(
-        e.code==="Space" ||
-        e.code==="ArrowUp"
-    ){
+    if(e.code === "Space" || e.code === "ArrowUp"){
 
         e.preventDefault();
-
         jump();
 
     }
 
 });
 
-
 /* موبایل */
 
-document.addEventListener(
-"touchstart",
-function(){
+area.addEventListener("touchstart",e=>{
 
+    e.preventDefault();
     jump();
 
-});
+},{passive:false});
+
+area.addEventListener("click",jump);
+
+/* وضعیت اینترنت */
+
+function updateConnection(){
+
+    const message = document.getElementById("connection");
+
+    if(navigator.onLine){
+
+        message.textContent =
+        "اینترنت وصل است؛ می‌توانی به شگفتا برگردی! 🌸";
+
+    }else{
+
+        message.textContent =
+        "اینترنت قطع شده؛ فعلاً با ما بازی کن! 🍄";
+
+    }
+
+}
+
+window.addEventListener("online",updateConnection);
+window.addEventListener("offline",updateConnection);
+
+updateConnection();
+
+startGame();
 
 </script>
 
 </body>
-
 </html>
