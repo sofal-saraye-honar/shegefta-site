@@ -244,7 +244,12 @@ function topFunction(){
 
 
 function closeWelcome(){
-document.getElementById("welcomePopup").style.display="none";
+    const popup = document.getElementById("welcomePopup");
+
+    if (popup) {
+        popup.style.display = "none";
+        popup.remove();
+    }
 }
 
 setTimeout(function(){
