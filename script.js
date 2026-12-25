@@ -248,7 +248,6 @@ function closeWelcome(){
 
     if (popup) {
         popup.style.display = "none";
-        popup.remove();
     }
 }
 
