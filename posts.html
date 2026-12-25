@@ -1,1 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آرشیو مطالب شگفتا</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.posts-page {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 20px;
+}
+.posts-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.post-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(180,150,220,0.35);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+.post-card h2 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+.post-date {
+    color: #b99adf;
+    font-size: 13px;
+}
+.post-category {
+    color: #d6b8f5;
+    font-size: 13px;
+}
+.post-summary {
+    line-height: 2;
+}
+.post-content {
+    line-height: 2.2;
+    white-space: pre-line;
+    margin-top: 12px;
+}
+.post-card details {
+    margin-top: 12px;
+}
+.post-card summary {
+    cursor: pointer;
+    color: #c9a5ef;
+}
+</style>
+</head>
+
+<body>
+<div id="stars-container"></div>
+
+<main class="posts-page">
+    <h1 class="posts-title">📚 آرشیو مطالب شگفتا</h1>
+    <p class="posts-title">مطالب تازه و قدیمی؛ همیشه در دسترس شما 🌱</p>
+
+    <div id="posts-list"></div>
+
+    <p style="text-align:center;margin-top:30px">
+        <a href="index.html">🏠 بازگشت به صفحه اصلی</a>
+    </p>
+</main>
+
+<script src="script.js"></script>
+
+<script>
+// برای افزودن مطلب جدید، یک مورد تازه به ابتدای این فهرست اضافه کن.
+const posts = [
+    {
+        title: "دعای آرامش روزانه",
+        date: "۴ دی ۱۴۰۵",
+        sortDate: "2026-12-25",
+        category: "دعا و زیارت",
+        summary: "دعایی کوتاه برای شروع روزی آرام و پرامید.",
+        content: "متن کامل دعای خود را اینجا قرار بده."
+    },
+    {
+        title: "۱۰ دانستنی جالب",
+        date: "۲ دی ۱۴۰۵",
+        sortDate: "2026-12-23",
+        category: "دانستنی‌ها",
+        summary: "چیزهای تازه و جالب درباره دنیای اطراف ما.",
+        content: "متن کامل دانستنی را اینجا قرار بده."
+    }
+];
+
+posts.sort((a, b) =>
+    new Date(b.sortDate) - new Date(a.sortDate)
+);
+
+const list = document.getElementById("posts-list");
+
+posts.forEach(post => {
+    const card = document.createElement("article");
+    card.className = "post-card";
+
+    const category = document.createElement("span");
+    category.className = "post-category";
+    category.textContent = "✦ " + post.category;
+
+    const title = document.createElement("h2");
+    title.textContent = post.title;
+
+    const date = document.createElement("div");
+    date.className = "post-date";
+    date.textContent = "📅 تاریخ انتشار: " + post.date;
+
+    const summary = document.createElement("p");
+    summary.className = "post-summary";
+    summary.textContent = post.summary;
+
+    const details = document.createElement("details");
+    const more = document.createElement("summary");
+    more.textContent = "مطالعه کامل مطلب";
+
+    const content = document.createElement("p");
+    content.className = "post-content";
+    content.textContent = post.content;
+
+    details.append(more, content);
+    card.append(category, title, date, summary, details);
+    list.appendChild(card);
+});
+</script>
+</body>
+</html>
+
